@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from logging import getLogger
 from typing import Any
 
@@ -164,6 +164,9 @@ class CreateEventsInput:
 
 def create_events(input_: CreateEventsInput) -> list[Any]:
     def create_datetime_str(date_, time_str):
+        if time_str == "24:00:00":
+            date_ += timedelta(days=1)
+            time_str = "00:00:00"
         return f"{date_}T{time_str}+0900"
 
     responses = []
